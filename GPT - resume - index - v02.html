@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1017">
+  <meta name="description" content="Professional profile of Cheng-Kai Hsu — engineering, quality, project management and customer support strategy.">
+  <title>Cheng-Kai Hsu — Professional Profile</title>
+  <style>
+    :root {
+      --bg: #0b1017;
+      --panel: #111a25;
+      --panel-2: #152130;
+      --text: #edf2f7;
+      --muted: #9aa9b9;
+      --line: rgba(190, 210, 230, .14);
+      --accent: #8db8c8;
+      --accent-2: #c1d7df;
+      --glow: rgba(101, 163, 184, .16);
+      --max: 1120px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 86px; }
+    body {
+      margin: 0; background:
+        radial-gradient(ellipse at 82% 7%, rgba(64, 112, 135, .16), transparent 31rem),
+        radial-gradient(ellipse at 8% 38%, rgba(70, 91, 122, .10), transparent 28rem),
+        var(--bg);
+      color: var(--text); font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.65; letter-spacing: .005em;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    .wrap { width: min(var(--max), calc(100% - 48px)); margin: 0 auto; }
+    .topbar {
+      position: sticky; top: 0; z-index: 20; backdrop-filter: blur(18px);
+      background: rgba(11,16,23,.82); border-bottom: 1px solid var(--line);
+    }
+    .nav { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { font-size: .82rem; font-weight: 750; letter-spacing: .14em; white-space: nowrap; }
+    .brand span { color: var(--accent); }
+    .navlinks { display: flex; align-items: center; gap: 25px; color: var(--muted); font-size: .83rem; }
+    .navlinks a:hover, .navlinks a:focus-visible { color: var(--text); }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .btn, .menu-btn {
+      border: 1px solid var(--line); border-radius: 999px; padding: 9px 15px;
+      background: rgba(255,255,255,.035); color: var(--text); cursor: pointer;
+      font-size: .8rem; transition: .2s ease;
+    }
+    .btn:hover, .menu-btn:hover { border-color: rgba(141,184,200,.65); background: var(--glow); }
+    .btn.primary { color: #081219; background: var(--accent-2); border-color: var(--accent-2); font-weight: 700; }
+    .btn.primary:hover { background: #d8e8ed; }
+    .menu-btn { display: none; padding: 8px 12px; }
+    .hero { padding: 104px 0 88px; position: relative; }
+    .eyebrow { color: var(--accent); font-size: .73rem; font-weight: 750; letter-spacing: .2em; text-transform: uppercase; }
+    h1 { font-size: clamp(3.15rem, 7vw, 6.2rem); line-height: .99; letter-spacing: -.065em; margin: 23px 0 24px; max-width: 900px; }
+    h1 .soft { color: #a9bdc8; font-weight: 450; }
+    .hero-copy { max-width: 690px; color: var(--muted); font-size: clamp(1rem, 1.7vw, 1.2rem); }
+    .hero-meta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 32px; }
+    .pill { border: 1px solid var(--line); border-radius: 999px; padding: 7px 12px; color: #c5d0da; font-size: .75rem; background: rgba(255,255,255,.025); }
+    .hero-bottom { display: flex; align-items: end; justify-content: space-between; gap: 30px; margin-top: 72px; }
+    .hero-note { color: var(--muted); font-size: .78rem; max-width: 300px; }
+    .scroll-cue { color: var(--accent); font-size: .72rem; letter-spacing: .13em; text-transform: uppercase; }
+    section { padding: 82px 0; border-top: 1px solid var(--line); }
+    .section-head { display: grid; grid-template-columns: 210px 1fr; gap: 34px; margin-bottom: 42px; }
+    .section-kicker { color: var(--accent); font-size: .72rem; font-weight: 750; letter-spacing: .17em; text-transform: uppercase; padding-top: 9px; }
+    h2 { margin: 0; font-size: clamp(2rem, 4vw, 3.3rem); line-height: 1.08; letter-spacing: -.045em; font-weight: 600; }
+    .lead { color: var(--muted); max-width: 720px; margin: 18px 0 0; font-size: 1rem; }
+    .about-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 58px; align-items: start; }
+    .about-text p { color: #c0cbd5; margin: 0 0 18px; }
+    .quote { border-left: 2px solid var(--accent); padding: 5px 0 5px 22px; color: #dce6ed; font-size: 1.12rem; line-height: 1.55; }
+    .stat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .stat { padding: 22px; border: 1px solid var(--line); background: linear-gradient(145deg, rgba(255,255,255,.045), rgba(255,255,255,.012)); border-radius: 14px; min-height: 128px; }
+    .stat strong { display: block; color: var(--accent-2); font-size: 2.1rem; letter-spacing: -.05em; line-height: 1.2; }
+    .stat span { display: block; color: var(--muted); font-size: .78rem; margin-top: 9px; }
+    .expertise-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .expertise-card { padding: 25px; min-height: 190px; border: 1px solid var(--line); border-radius: 14px; background: rgba(255,255,255,.025); }
+    .expertise-card .num { color: var(--accent); font-size: .72rem; letter-spacing: .13em; }
+    .expertise-card h3 { font-size: 1.05rem; margin: 17px 0 9px; }
+    .expertise-card p { color: var(--muted); font-size: .84rem; margin: 0; }
+    .timeline { position: relative; margin-left: 8px; }
+    .timeline:before { content: ""; position: absolute; left: 5px; top: 8px; bottom: 12px; width: 1px; background: var(--line); }
+    .role { display: grid; grid-template-columns: 190px 1fr; gap: 36px; padding: 0 0 42px 35px; position: relative; }
+    .role:last-child { padding-bottom: 0; }
+    .role:before { content: ""; position: absolute; left: 0; top: 8px; width: 11px; height: 11px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 5px rgba(141,184,200,.10); }
+    .role-date { color: var(--accent); font-size: .78rem; letter-spacing: .04em; }
+    .role h3 { margin: 0; font-size: 1.22rem; letter-spacing: -.02em; }
+    .role .company { color: #d2dce4; margin-top: 3px; font-size: .9rem; }
+    .role p { color: var(--muted); margin: 12px 0 0; max-width: 730px; font-size: .88rem; }
+    .tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 14px; }
+    .tags span { color: #b6c4cf; background: rgba(141,184,200,.08); border: 1px solid rgba(141,184,200,.13); border-radius: 5px; padding: 4px 8px; font-size: .68rem; }
+    .impact-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .impact { border: 1px solid var(--line); background: var(--panel); border-radius: 14px; padding: 25px; }
+    .impact .value { color: var(--accent-2); font-size: 2.45rem; font-weight: 650; letter-spacing: -.06em; }
+    .impact h3 { font-size: .98rem; margin: 10px 0 8px; }
+    .impact p { color: var(--muted); font-size: .82rem; margin: 0; }
+    .approach { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; border: 1px solid var(--line); background: var(--line); border-radius: 14px; overflow: hidden; }
+    .approach div { background: var(--bg); padding: 22px; }
+    .approach strong { display: block; font-size: .9rem; margin-bottom: 7px; }
+    .approach span { color: var(--muted); font-size: .78rem; }
+    .contact-panel { border: 1px solid rgba(141,184,200,.25); border-radius: 18px; padding: clamp(28px, 5vw, 55px); background: radial-gradient(circle at 90% 10%, rgba(101,163,184,.14), transparent 22rem), var(--panel); display: flex; justify-content: space-between; align-items: end; gap: 35px; }
+    .contact-panel h2 { max-width: 650px; }
+    .contact-panel p { color: var(--muted); max-width: 580px; }
+    footer { padding: 28px 0 38px; color: #718091; font-size: .72rem; display: flex; justify-content: space-between; gap: 20px; }
+    .reveal { opacity: 0; transform: translateY(16px); transition: opacity .65s ease, transform .65s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .reveal { opacity: 1; transform: none; transition: none; } }
+    @media (max-width: 800px) {
+      .navlinks { display: none; position: absolute; top: 72px; left: 0; right: 0; padding: 18px 24px 22px; background: #0e151e; border-bottom: 1px solid var(--line); flex-direction: column; align-items: flex-start; gap: 15px; }
+      .navlinks.open { display: flex; }
+      .menu-btn { display: inline-block; }
+      .section-head { grid-template-columns: 1fr; gap: 12px; }
+      .about-grid { grid-template-columns: 1fr; gap: 30px; }
+      .expertise-grid { grid-template-columns: repeat(2, 1fr); }
+      .role { grid-template-columns: 1fr; gap: 8px; }
+      .impact-grid { grid-template-columns: 1fr; }
+      .approach { grid-template-columns: repeat(2, 1fr); }
+      .contact-panel { align-items: flex-start; flex-direction: column; }
+    }
+    @media (max-width: 520px) {
+      .wrap { width: min(100% - 34px, var(--max)); }
+      .hero { padding: 78px 0 62px; }
+      .hero-bottom { margin-top: 50px; align-items: flex-start; flex-direction: column; }
+      section { padding: 62px 0; }
+      .expertise-grid { grid-template-columns: 1fr; }
+      .stat-grid { grid-template-columns: 1fr 1fr; }
+      .stat { padding: 16px; min-height: 115px; }
+      .stat strong { font-size: 1.65rem; }
+      .approach { grid-template-columns: 1fr 1fr; }
+      footer { flex-direction: column; }
+      .nav-actions .btn { display: none; }
+    }
+    @media print {
+      :root { --bg: #fff; --panel: #f5f7f8; --panel-2: #f5f7f8; --text: #111; --muted: #4c5965; --line: #d7dee3; --accent: #315f70; --accent-2: #244e5d; }
+      body { background: #fff; color: #111; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+      .topbar, .scroll-cue, .nav-actions, .menu-btn { display: none !important; }
+      .hero { padding: 35px 0; }
+      section { padding: 35px 0; break-inside: avoid; }
+      .reveal { opacity: 1; transform: none; }
+      .stat, .expertise-card, .impact, .approach div { background: #fff; }
+      a { text-decoration: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap nav">
+      <a class="brand" href="#home">CKH<span>.</span></a>
+      <nav class="navlinks" id="navlinks" aria-label="Main navigation">
+        <a href="#about">About</a><a href="#expertise">Expertise</a><a href="#career">Career</a><a href="#impact">Impact</a><a href="#contact">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="btn" onclick="window.print()" aria-label="Print or save as PDF">Print / Save PDF</button>
+        <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation" aria-expanded="false">Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="home">
+    <div class="wrap hero">
+      <div class="eyebrow">Professional Profile · Engineering · Quality · Support Strategy</div>
+      <h1>Cheng-Kai Hsu<br><span class="soft"></h1>
+      <p class="hero-copy">A 20-year PC industry career spanning FAE, program management, quality engineering and customer support strategy — connecting teams and partners to deliver the right quality at the right time.</p>
+      <div class="hero-meta">
+        <span class="pill">20 Years in the PC Industry</span>
+        <span class="pill">Global & Cross-functional Projects</span>
+        <span class="pill">Taipei, Taiwan</span>
+      </div>
+      <div class="hero-bottom">
+        <div class="hero-note">Customer-focused, collaborative and execution-driven — building win-win outcomes across global teams and partners.</div>
+        <a class="scroll-cue" href="#about">Explore profile ↓</a>
+      </div>
+    </div>
+
+    <section id="about">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div class="section-kicker">01 / About</div>
+          <div><h2>Turning complex product challenges into practical outcomes.</h2>
+            <p class="lead">A career built around understanding how products are designed, developed, delivered, supported and improved.</p>
+          </div>
+        </div>
+        <div class="about-grid reveal">
+          <div class="about-text">
+            <p>With 20 years of experience in the PC industry, I have worked across components and system-level products, including motherboards, desktops, workstations, notebooks, all-in-one PCs and displays. My background spans FAE, program management, quality engineering and customer support strategy.</p>
+            <p>I prioritize clear communication with engineering teams, ODM partners, suppliers and global stakeholders. A customer-focused mindset helps me work across internal and external teams toward practical, win-win outcomes.</p>
+            <p>My experience covers NPI and sustaining programs, schedule coordination, issue management, factory readiness and quality improvement — from concept and development through mass production. I believe “in time with quality” means delivering every project and every deliverable with the right quality at the right time. I also continue to self-learn AI tools to improve workflow efficiency and produce meaningful outcomes.</p>
+          </div>
+          <div>
+            <div class="quote">“Good execution is where product quality, customer experience and business impact come together.”</div>
+            <div class="stat-grid" style="margin-top:22px">
+              <div class="stat"><strong>20+</strong><span>Years in the PC industry</span></div>
+              <div class="stat"><strong>6</strong><span>Product categories covered</span></div>
+              <div class="stat"><strong>4</strong><span>Core professional disciplines</span></div>
+              <div class="stat"><strong>Global</strong><span>Cross-functional collaboration</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="expertise">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div class="section-kicker">02 / Expertise</div>
+          <div><h2>A broad view of the product lifecycle.</h2>
+            <p class="lead">Combining hands-on engineering knowledge with program coordination, supplier engagement and service strategy.</p>
+          </div>
+        </div>
+        <div class="expertise-grid reveal">
+          <article class="expertise-card"><div class="num">01 — ENGINEERING</div><h3>Product & Technical Support</h3><p>Understanding product architecture, technical issues and support requirements across commercial and consumer PC products.</p></article>
+          <article class="expertise-card"><div class="num">02 — QUALITY</div><h3>Quality Engineering</h3><p>NPI and sustaining quality, issue management, factory readiness, ODM process coordination and continuous improvement.</p></article>
+          <article class="expertise-card"><div class="num">03 — EXECUTION</div><h3>Project Management</h3><p>Cross-functional schedule coordination, risk follow-up, stakeholder alignment and delivery against project milestones.</p></article>
+          <article class="expertise-card"><div class="num">04 — SERVICE</div><h3>Customer Support Strategy</h3><p>Serviceability improvements, support content, customer experience and service process effectiveness.</p></article>
+          <article class="expertise-card"><div class="num">05 — BUSINESS</div><h3>Warranty & Cost Analysis</h3><p>Warranty exposure assessment, coverage-gap identification, cost estimation and reserve protection.</p></article>
+          <article class="expertise-card"><div class="num">06 — COLLABORATION</div><h3>Global Stakeholder Management</h3><p>Working across engineering, operations, suppliers, factories and service teams to resolve complex issues.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="career">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div class="section-kicker">03 / Career</div>
+          <div><h2>Experience across engineering, quality and service.</h2>
+            <p class="lead">A progression through different parts of the PC business, building a practical end-to-end perspective.</p>
+          </div>
+        </div>
+        <div class="timeline reveal">
+          <article class="role">
+            <div class="role-date">DEC 2021 — PRESENT</div>
+            <div><h3>Product Experience Support Manager</h3><div class="company">HP Inc. · Taiwan</div>
+              <p>Developing and executing global Customer Support strategies for HP DT Workstations, Commercial Desktops, peripherals and consumer/commercial displays. Key work includes warranty cost analysis and launch risk assessment — including a US$16K reserve for HP’s first OLED display program and US$10K for peripheral supplier warranty-term misalignment — as well as a spare-parts opportunity with a major Korean customer (10K units at US$30 ASP).</p>
+              <p>Applying self-learned AI tools to improve workflow and support social-media trend and customer-feedback analysis, contributing to design enhancements with a projected 0.5–1 point pNPS improvement. Also leading serviceability and support-process improvements, directing the launch of a product service support website that reduced call volumes, and contributing to employee engagement through the VIA management forum. Recognized with HP’s “Wowed Award” and other recognitions.</p>
+              <div class="tags"><span>Global Customer Support</span><span>Warranty & Risk Analysis</span><span>AI-enabled Workflow</span><span>Serviceability</span><span>Customer Insights</span></div>
+            </div>
+          </article>
+          <article class="role">
+            <div class="role-date">JUN 2017 — DEC 2021</div>
+            <div><h3>Advanced Quality Engineering (AQE)</h3><div class="company">Dell · Taiwan</div>
+              <p>Led NPI and sustaining quality activities with cross-functional engineering teams and external ODM partners, driving quality engineering metrics and Field Incident Rate (FIR) performance across commercial notebook product lines. Ranked No. 1 in Dell’s Latitude Notebook Clean Launch Score competition in 2020.</p>
+              <div class="tags"><span>NPI & Sustaining</span><span>Quality Engineering</span><span>FIR Performance</span><span>ODM Collaboration</span><span>Clean Launch</span></div>
+            </div>
+          </article>
+          <article class="role">
+            <div class="role-date">APR 2013 — JUN 2017</div>
+            <div><h3>Project Management Sr. Analyst</h3><div class="company">Dell · Taiwan</div>
+              <p>Served as Business Client Notebook Project Manager for education and workstation notebook series. Coordinated engineering deliverables, project milestones, material preparation and factory pilot runs, working with Global Operation Engineering (GOE) to align development, pilot-run and backend schedules. Received multiple Dell “Champion,” “On-The-Spot Recognition” and “Shout out/Inspire” awards.</p>
+              <div class="tags"><span>Notebook Programs</span><span>Project Management</span><span>Schedule Coordination</span><span>Factory Pilot Runs</span></div>
+            </div>
+          </article>
+          <article class="role">
+            <div class="role-date">OCT 2009 — APR 2013</div>
+            <div><h3>Project Manager (PM)</h3><div class="company">Wistron Corporation · Taipei, Taiwan</div>
+              <p>Managed Dell AIO and Desktop sustaining programs, covering component qualification, project scheduling, quality and cost management, pilot-run tracking and cross-functional coordination. Supported new-process deployment for the Mexico L10 factory through a two-month onsite assignment with Dell ADC teams.</p>
+              <div class="tags"><span>AIO / Desktop</span><span>Sustaining Programs</span><span>Quality & Cost</span><span>Factory Deployment</span></div>
+            </div>
+          </article>
+          <article class="role">
+            <div class="role-date">MAY 2008 — JUL 2009</div>
+            <div><h3>Project Manager (PM)</h3><div class="company">Micro Star International (MSI) · Taipei, Taiwan</div>
+              <p>Managed the MSI Channel Motherboard product roadmap, specifications, cost control and product release cycles. Delivered projects featuring Intel vPro and G4x mATX motherboard product lines.</p>
+              <div class="tags"><span>Motherboards</span><span>Product Roadmap</span><span>Cost Control</span><span>Product Launch</span></div>
+            </div>
+          </article>
+          <article class="role">
+            <div class="role-date">FEB 2006 — MAY 2008</div>
+            <div><h3>Field Application Engineer (FAE)</h3><div class="company">Micro Star International (MSI) · Taipei, Taiwan</div>
+              <p>Provided global technical support for MSI motherboard products through issue debugging and cross-functional problem resolution. Delivered international customer training at Futurex Computer Show in South Africa and Gitex Technology Week in Dubai.</p>
+              <div class="tags"><span>Technical Support</span><span>Issue Debugging</span><span>Customer Training</span><span>Motherboards</span></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="impact">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div class="section-kicker">04 / Selected Impact</div>
+          <div><h2>Making the details count.</h2>
+            <p class="lead">Examples of translating product and warranty knowledge into measurable business outcomes.</p>
+          </div>
+        </div>
+        <div class="impact-grid reveal">
+          <article class="impact"><div class="value">US$10K</div><h3>Peripheral Warranty Risk Mitigation</h3><p>Identified supplier warranty-term misalignment and established a strategic cost reserve to address the exposure.</p></article>
+          <article class="impact"><div class="value">US$16K</div><h3>Warranty Cost Avoidance</h3><p>Identified a warranty coverage gap ahead of the first HP OLED display launch and supported reserve / cost-avoidance planning.</p></article>
+          <article class="impact"><div class="value">#1</div><h3>Latitude Clean Launch Score</h3><p>Contributed to the quality engineering work associated with Dell Latitude achieving the top Clean Launch Score in 2020.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="approach">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div class="section-kicker">05 / Approach</div>
+          <div><h2>How I work.</h2><p class="lead">A practical operating style shaped by engineering discipline and cross-functional delivery.</p></div>
+        </div>
+        <div class="approach reveal">
+          <div><strong>Understand the system</strong><span>Look beyond symptoms to understand product, process and ownership.</span></div>
+          <div><strong>Make risks visible</strong><span>Clarify impact, priorities and decisions early.</span></div>
+          <div><strong>Align the right teams</strong><span>Connect stakeholders around facts and clear actions.</span></div>
+          <div><strong>Deliver with quality</strong><span>Keep outcomes and timing in focus.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="wrap">
+        <div class="contact-panel reveal">
+          <div>
+            <div class="section-kicker">06 / Contact</div>
+            <h2>Let’s connect and exchange perspectives.</h2>
+            <p>Open to conversations about engineering, product quality, project execution, customer support strategy and opportunities to create meaningful impact.</p>
+            <p style="font-size:.78rem">Mobile: +886-936167541 | Email: kel0304@gmail.com</p>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:10px">
+            <!-- Replace # with your actual LinkedIn profile URL before publishing. -->
+            <a class="btn primary" href="https://www.linkedin.com/in/cheng-kai-hsu-31009253/">LinkedIn Profile ↗</a>
+            <a class="btn" href="#home">Back to top ↑</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <span>© <span id="year"></span> Cheng-Kai Hsu. All rights reserved.</span>
+    <span>Designed as a single-file professional profile.</span>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const menuBtn = document.getElementById('menuBtn');
+    const navlinks = document.getElementById('navlinks');
+    menuBtn.addEventListener('click', () => {
+      const open = navlinks.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', String(open));
+    });
+    navlinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      navlinks.classList.remove('open');
+      menuBtn.setAttribute('aria-expanded', 'false');
+    }));
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
